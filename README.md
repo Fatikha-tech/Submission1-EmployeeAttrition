@@ -103,16 +103,10 @@ python -m venv .venv
 
 2.  Mengaktifkan virtual environment.
 
-Windows PowerShell:
+Windows:
 
-``` powershell
-.venv\Scripts\Activate.ps1
-```
-
-Windows Command Prompt:
-
-``` cmd
-.venv\Scripts\activate.bat
+``` 
+.venv\Scripts\Activate
 ```
 
 macOS/Linux:
@@ -143,52 +137,23 @@ python -m pip install --upgrade pip
 pip install -r requirements.txt
 ```
 
-5.  Menjalankan Jupyter Notebook:
-
-``` bash
-jupyter notebook
-```
-
-Buka notebook proyek melalui browser, lalu jalankan seluruh cell dari
-awal hingga akhir.
-
-**Struktur file proyek**
-
-``` text
-submission/
-├── data/
-│   ├── employee_data.csv
-│   └── employee_dashboard_data.csv
-├── model/
-│   └── attrition_pipeline.joblib
-├── reports/
-│   ├── model_evaluation.csv
-│   ├── permutation_importance.csv
-│   └── test_predictions.csv
-├── notebook.ipynb
-├── prediction.py
-├── requirements.txt
-└── README.md
-```
-
-Dataset dapat diunduh dari URL sumber di atas. Notebook juga dapat
-mengambil data langsung dari URL tersebut jika file lokal tidak
-tersedia.
-
-**Menjalankan Metabase dengan Docker**
+5.  Menjalankan Metabase dengan Docker:
 
 Dashboard dibuat menggunakan Metabase yang dijalankan secara lokal
 melalui Docker. Pastikan Docker Desktop aktif. Jika proyek memiliki
 konfigurasi Docker Compose, jalankan:
 
-``` bash
-docker compose up -d
+```
+docker pull metabase/metabase:v0.46.4
+docker run -p 3000:3000 --name metabase metabase/metabase:v0.46.4
 ```
 
-Kemudian buka Metabase melalui alamat lokal yang dikonfigurasi, umumnya:
+Akses http://localhost:3000 dengan kredensial berikut:
+- Email: root@mail.com
+- Password: root123
 
-``` text
-http://localhost:3000
+```
+python prediction.py data/employee_data_cleaned.csv
 ```
 
 Hubungkan Metabase ke sumber data yang digunakan pada implementasi
@@ -201,6 +166,24 @@ environment variables atau pengaturan rahasia yang sesuai.
 > Catatan: detail koneksi database, konfigurasi Docker Compose, dan URL
 > dashboard perlu disesuaikan dengan deployment aktual. Dashboard
 > Metabase lokal tidak otomatis dapat diakses melalui internet.
+
+**Struktur file proyek**
+
+``` text
+submission/
+├── data/
+│   └── employee_dashboard_data.csv
+├── model/
+│   └── attrition_pipeline.joblib
+├── reports/
+│   ├── model_evaluation.csv
+│   ├── permutation_importance.csv
+│   └── test_predictions.csv
+├── notebook.ipynb
+├── prediction.py
+├── requirements.txt
+└── README.md
+```
 
 ## Business Dashboard
 
