@@ -36,42 +36,38 @@ yang bertahan.
 1.  **Data understanding**
     -   Memahami struktur dataset dan memeriksa tipe data, nilai kosong,
         duplikasi, serta kolom konstan.
-    -   Memisahkan data berlabel dan tanpa label.
+    -   Memisahkan data berlabel dan tanpa label pada fitur Attrition.
+2.  **Exploratory Data Analysis (EDA)**
     -   Mengukur distribusi target dan attrition rate berdasarkan data
         berlabel.
-2.  **Exploratory Data Analysis (EDA)**
     -   Menganalisis attrition rate berdasarkan `OverTime`,
         `MaritalStatus`, `JobLevel`, `BusinessTravel`, `Department`,
         `JobRole`, dan `StockOptionLevel`.
     -   Membandingkan distribusi fitur numerik berdasarkan status
         attrition.
-    -   Menggunakan uji chi-square untuk memeriksa hubungan fitur
-        kategorikal dengan `Attrition`.
-    -   Menginterpretasikan temuan sebagai asosiasi, bukan bukti
-        sebab-akibat.
-3.  **Data preparation dan preprocessing**
-    -   Mengeluarkan kolom identitas dan kolom konstan dari fitur model.
-    -   Membagi data menjadi data latih dan data uji secara stratified.
+    -   Menggunakan pengujian statistik (uji chi-square) untuk mengevaluasi hubungan antara fitur kategorikal dan `Attrition`.
+4.  **Data preparation dan preprocessing**
+    -   Menghapus kolom identitas dan kolom konstan dari fitur model yang tidak relevan.
+    -   Membagi data menjadi training set dan testing set secara stratified.
     -   Menangani nilai kosong, melakukan scaling fitur numerik, dan
         encoding fitur kategorikal menggunakan `Pipeline` serta
         `ColumnTransformer`.
+    -   Menangani ketidakseimbangan kelas menggunakan SMOTE pada data training saja.
     -   Menyiapkan dataset dashboard secara terpisah dengan nilai
         numerik dalam skala aslinya.
-4.  **Modeling**
-    -   Membandingkan Logistic Regression dan Random Forest.
-    -   Melakukan pencarian parameter menggunakan `GridSearchCV` dan
-        `StratifiedKFold`.
-    -   Memilih model berdasarkan F1-score cross-validation.
-5.  **Evaluation**
-    -   Mengevaluasi model terpilih pada data uji yang tidak digunakan
-        saat tuning.
+5.  **Modeling**
+    -   Membandingkan algoritma Logistic Regression dan Random Forest.
+    -   Menggunakan cross-validation dan hyperparameter tuning.
+    -   Memilih model terbaik berdasarkan metrik evaluasi yang ditentukan.
+6.  **Evaluation**
+    -   Mengevaluasi performa model menggunakan data testing yang tidak terlibat dalam proses training.
     -   Mengukur precision, recall, F1-score, ROC-AUC, dan PR-AUC.
     -   Menganalisis confusion matrix dan trade-off threshold.
-    -   Menggunakan permutation importance untuk mengukur kontribusi
-        prediktif fitur terhadap model.
-6.  **Business dashboard dan artefak**
-    -   Menyiapkan data untuk visualisasi.
-    -   Menyajikan metrik dan analisis attrition melalui Metabase.
+    -   Mengidentifikasi kontribusi prediktif fitur terhadap model.
+7.  **Business dashboard dan artefak**
+    -   Menyiapkan dataset untuk visualisasi.
+    -   Membuat dashboard menggunakan Metabase.
+    -   Menampilkan metrik dan karakteristik attrition yang relevan untuk departemen HR.
     -   Menyimpan model pipeline dan hasil evaluasi.
 
 ### Persiapan
@@ -87,24 +83,23 @@ Dataset *Employee Data* dari Dicoding:
 -   Data tanpa label `Attrition`: 412 baris.
 
 Perhitungan attrition rate dan pemodelan hanya menggunakan 1.058 baris
-berlabel. Data tanpa label tidak dihitung sebagai karyawan bertahan
-maupun keluar.
+berlabel. Data tanpa label tidak digunakan untuk menghitung attrition rate maupun melatih model klasifikasi.
 
 **Setup environment**
 
-Pastikan Python dan Docker Desktop sudah terpasang. Jalankan perintah
-berikut dari direktori proyek.
+Pastikan Python versi 3.11.x dan Git telah terpasang. Docker Desktop diperlukan apabila ingin menjalankan Metabase secara lokal menggunakan Docker.
 
-1.  Membuat virtual environment:
-
+1.  Clone repository atau unduh folder proyek.
+2.  Masuk ke direktori proyek.
+3.  Buat virtual environment:
+   
 ``` bash
 python -m venv .venv
 ```
 
-2.  Mengaktifkan virtual environment.
+4.  Aktifkan virtual environment.
 
 Windows:
-
 ``` 
 .venv\Scripts\Activate
 ```
@@ -115,28 +110,21 @@ macOS/Linux:
 source .venv/bin/activate
 ```
 
-3.  Membuat `requirements.txt` dengan dependensi berikut (atau gunakan
-    file yang disertakan pada proyek):
+5.  Periksa versi Python:
 
-``` text
-numpy
-pandas
-matplotlib
-seaborn
-scipy
-scikit-learn
-joblib
-jupyter
-notebook
+python --version
+
+Pastikan versi yang digunakan adalah Python 3.11.x.
+
+6.  Perbarui pip dan Install seluruh dependensi:
+
 ```
-
-4.  Menginstal dependensi:
-
-``` bash
 python -m pip install --upgrade pip
 pip install -r requirements.txt
 ```
-Menjalankan prediksi:
+
+***Menjalankan script prediksi:***
+Setelah model berhasil dibuat dan artefak model tersedia, jalankan:
 
 ```
 python prediction.py data/employee_data_cleaned.csv
@@ -153,21 +141,15 @@ docker pull metabase/metabase:v0.46.4
 docker run -p 3000:3000 --name metabase metabase/metabase:v0.46.4
 ```
 
-Akses http://localhost:3000 dengan kredensial berikut:
+Akses Metabase melalui:
+http://localhost:3000 
+Akses dengan kredensial berikut:
 - Email: root@mail.com
 - Password: root123
 
-
-Hubungkan Metabase ke sumber data yang digunakan pada implementasi
-proyek, misalnya database Supabase atau dataset yang telah dimuat ke
-database. Sesuaikan host, port, nama database, username, dan konfigurasi
-koneksi dengan pengaturan aktual. Jangan menyimpan password atau
-kredensial database di README maupun repository publik. Gunakan
-environment variables atau pengaturan rahasia yang sesuai.
-
-> Catatan: detail koneksi database, konfigurasi Docker Compose, dan URL
-> dashboard perlu disesuaikan dengan deployment aktual. Dashboard
-> Metabase lokal tidak otomatis dapat diakses melalui internet.
+Untuk instalasi lokal baru, akun administrator dapat dibuat melalui proses konfigurasi awal Metabase. Gunakan kredensial yang telah dibuat pada saat konfigurasi.
+Hubungkan Metabase dengan database yang digunakan dalam proyek. Sesuaikan host, port, database name, username, dan konfigurasi koneksi berdasarkan pengaturan aktual.
+Jangan menyimpan password database maupun kredensial sensitif di repository publik.
 
 **Struktur file proyek**
 
@@ -189,8 +171,8 @@ submission/
 
 ## Business Dashboard
 
-Business dashboard dibuat menggunakan **Metabase** untuk membantu tim HR
-memantau kondisi attrition melalui visualisasi yang mudah dipahami.
+Business dashboard dibuat menggunakan **Metabase** untuk membantu departemen HR
+mmemahami dan memantau kondisi employee attrition.
 
 Dashboard berfokus pada informasi berikut:
 
@@ -198,33 +180,32 @@ Dashboard berfokus pada informasi berikut:
     berdasarkan status `Attrition`.
 -   **Attrition rate:** persentase karyawan yang keluar dari keseluruhan
     data yang memiliki label.
--   **Attrition berdasarkan karakteristik karyawan:** perbandingan
-    attrition rate berdasarkan `OverTime`, `MaritalStatus`, `JobLevel`,
-    `BusinessTravel`, `Department`, `JobRole`, dan `StockOptionLevel`.
--   **Distribusi karakteristik karyawan:** gambaran komposisi karyawan
-    berdasarkan atribut yang tersedia.
+-   **Attrition by Overtime:** perbandingan attrition rate antara karyawan yang melakukan lembur dan tidak.
+-   **Attrition by Job Role:** identifikasi posisi pekerjaan dengan attrition rate relatif tinggi.
+-   **Attrition by Department:** perbandingan attrition berdasarkan departemen.
+-   **Attrition by Marital Status:** analisis attrition berdasarkan status pernikahan.
+-   **Attrition by Job Level:** perbandingan attrition berdasarkan tingkat jabatan.
+-   **Attrition by Business Travel:** analisis attrition berdasarkan frekuensi perjalanan bisnis.
 
 Attrition rate dihitung dari 1.058 data berlabel. Sebanyak 412 baris
 tanpa label tidak dimasukkan ke pembilang maupun penyebut.
 
 **Akses dashboard**
 
--   URL dashboard:
-    `[Tambahkan URL dashboard jika sudah dapat diakses oleh pengguna lain]`
--   Jika dashboard hanya berjalan secara lokal, akses melalui Metabase
-    lokal, misalnya `http://localhost:3000`.
-
-Sertakan tangkapan layar dashboard pada repository atau laporan proyek
-agar hasil visualisasi tetap dapat ditinjau ketika dashboard lokal tidak
-dapat diakses.
+-   Dashboard hanya berjalan secara lokal, akses melalui Metabase
+    lokal, yaitu `http://localhost:3000`.
 
 ## Conclusion
 
-Dari 1.058 data karyawan yang memiliki label `Attrition`, terdapat 179
-karyawan yang keluar dan 879 karyawan yang bertahan. Dengan demikian,
-attrition rate pada data berlabel adalah **16,92%**. Sebanyak 412 baris
-lainnya tidak memiliki label sehingga tidak digunakan untuk menghitung
-attrition rate maupun melatih model.
+Berdasarkan analisis terhadap data karyawan yang memiliki label Attrition, diperoleh gambaran mengenai tingkat attrition dan karakteristik kelompok karyawan yang perlu mendapatkan perhatian dari departemen HR.
+
+Ringkasan hasil analisis EDA:
+
+-   **Jumlah data berlabel**: 1.058 karyawan.
+-   **Jumlah data tanpa label**: 412 karyawan.
+-   **Jumlah karyawan yang keluar**: 179 karyawan.
+-   **Jumlah karyawan yang bertahan**: 879 karyawan.
+-   **Attrition rate**: 16,92%.
 
 Beberapa kelompok dengan attrition rate relatif tinggi adalah:
 
@@ -243,6 +224,8 @@ signifikansi 5%. Hubungan antara `Department` dan `Attrition` tidak
 signifikan pada tingkat tersebut. Hasil ini menunjukkan asosiasi pada
 dataset, bukan bukti bahwa karakteristik tersebut secara langsung
 menyebabkan karyawan keluar.
+
+Hasil evaluasi model:
 
 Pada tahap modeling, Logistic Regression dan Random Forest dibandingkan
 menggunakan cross-validation. Logistic Regression memperoleh F1
