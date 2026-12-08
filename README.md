@@ -1,10 +1,10 @@
-# Proyek Pertama: Menyelesaikan Permasalahan Human Resources
+# Proyek Pertama: Menyelesaikan Permasalahan Human Resources Perusahaan Jaya Jaya Maju
 
 ## Business Understanding
 
 ### Business Background
 
-Jaya Jaya Maju merupakan perusahaan multinasional yang telah beroperasi sejak tahun 2000 dengan jumlah karyawan lebih dari 1.000 orang yang tersebar di berbagai wilayah. Seiring dengan pertumbuhan bisnisnya, perusahaan menghadapi salah satu tantangan penting dalam pengelolaan sumber daya manusia, yaitu tingginya tingkat pergantian karyawan (*employee attrition*).
+Jaya Jaya Maju merupakan salah satu perusahaan multinasional yang telah berdiri sejak tahun 2000. Ia memiliki lebih dari 1000 karyawan yang tersebar di seluruh penjuru negeri. Walaupun telah menjadi menjadi perusahaan yang cukup besar, Jaya Jaya Maju masih cukup kesulitan dalam mengelola karyawan. Hal ini berimbas tingginya attrition rate (rasio jumlah karyawan yang keluar dengan total karyawan keseluruhan) hingga lebih dari 10%.
 
 Tingkat attrition yang berada di atas 10% menjadi perhatian manajemen karena dapat memberikan dampak terhadap keberlangsungan operasional perusahaan. Beberapa dampak yang berpotensi muncul antara lain:
 
