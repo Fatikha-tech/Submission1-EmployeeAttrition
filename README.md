@@ -1,302 +1,324 @@
-# Proyek Pertama: Menyelesaikan Permasalahan Human Resources Perusahaan Jaya Jaya Maju
+# Proyek Akhir: Menyelesaikan Permasalahan Human Resource Perusahaan Jaya Jaya Maju
 
 ## Business Understanding
 
-### Business Background
+Jaya Jaya Maju menghadapi permasalahan *employee attrition*, yaitu
+kondisi ketika karyawan meninggalkan perusahaan. Attrition yang tinggi
+berpotensi mengganggu operasional, meningkatkan biaya rekrutmen dan
+pelatihan, serta menyebabkan hilangnya pengalaman dan pengetahuan
+karyawan.
 
-Jaya Jaya Maju merupakan salah satu perusahaan multinasional yang telah berdiri sejak tahun 2000. Ia memiliki lebih dari 1000 karyawan yang tersebar di seluruh penjuru negeri. Walaupun telah menjadi menjadi perusahaan yang cukup besar, Jaya Jaya Maju masih cukup kesulitan dalam mengelola karyawan. Hal ini berimbas tingginya attrition rate (rasio jumlah karyawan yang keluar dengan total karyawan keseluruhan) hingga lebih dari 10%.
+Proyek ini menganalisis data karyawan untuk mengukur attrition rate,
+menemukan kelompok dengan tingkat attrition relatif tinggi, serta
+membangun model klasifikasi yang dapat membantu tim Human Resources (HR)
+memprioritaskan upaya retensi.
 
-Tingkat attrition yang berada di atas 10% menjadi perhatian manajemen karena dapat memberikan dampak terhadap keberlangsungan operasional perusahaan. Beberapa dampak yang berpotensi muncul antara lain:
+Analisis attrition dan pemodelan hanya menggunakan baris yang memiliki
+label `Attrition`. Baris tanpa label tidak diasumsikan sebagai karyawan
+yang bertahan.
 
-- **Increased Recruitment Costs:** Tingginya pergantian karyawan menyebabkan perusahaan perlu mengeluarkan biaya tambahan untuk mencari, menyeleksi, merekrut, dan melatih tenaga kerja baru. Biaya tersebut mencakup pemasangan iklan lowongan, proses seleksi, onboarding, hingga pelatihan karyawan.
-- **Reduced Employee Productivity:** Karyawan yang meninggalkan perusahaan dapat menyebabkan hilangnya pengalaman, pengetahuan, serta keterampilan yang sebelumnya mendukung aktivitas operasional. Informasi seperti `YearsAtCompany` dan `YearsWithCurrManager` dapat digunakan untuk memahami karakteristik masa kerja karyawan.
-- **Decreased Employee Satisfaction:** Tingkat kepuasan kerja merupakan salah satu aspek yang perlu diperhatikan dalam mempertahankan karyawan. Indikator seperti `JobSatisfaction`, `WorkLifeBalance`, dan `EnvironmentSatisfaction` dapat membantu perusahaan mengidentifikasi kondisi kerja yang perlu dievaluasi.
+### Permasalahan Bisnis
 
-Melihat kondisi tersebut, departemen Human Resources (HR) membutuhkan pendekatan berbasis data untuk memahami pola attrition, mengidentifikasi faktor-faktor yang berkaitan dengan keputusan karyawan untuk meninggalkan perusahaan, serta merumuskan strategi retensi yang lebih efektif.
+1.  Perusahaan membutuhkan gambaran terukur mengenai proporsi karyawan
+    yang meninggalkan perusahaan.
+2.  Perusahaan perlu mengetahui kelompok karyawan dengan attrition rate
+    relatif tinggi berdasarkan karakteristik pekerjaan dan demografi
+    yang tersedia.
+3.  Tim HR membutuhkan informasi mengenai karakteristik yang berkaitan
+    dengan attrition sebagai bahan evaluasi kondisi kerja dan program
+    retensi.
+4.  Perusahaan membutuhkan pendekatan berbasis data untuk membantu
+    mengidentifikasi dan memprioritaskan karyawan yang berpotensi keluar
+    agar tindak lanjut HR lebih terarah.
 
-### Business Problems
+### Cakupan Proyek
 
-Berdasarkan latar belakang tersebut, terdapat beberapa permasalahan bisnis yang menjadi fokus utama proyek ini:
+1.  **Data understanding**
+    -   Memahami struktur dataset dan memeriksa tipe data, nilai kosong,
+        duplikasi, serta kolom konstan.
+    -   Memisahkan data berlabel dan tanpa label.
+    -   Mengukur distribusi target dan attrition rate berdasarkan data
+        berlabel.
+2.  **Exploratory Data Analysis (EDA)**
+    -   Menganalisis attrition rate berdasarkan `OverTime`,
+        `MaritalStatus`, `JobLevel`, `BusinessTravel`, `Department`,
+        `JobRole`, dan `StockOptionLevel`.
+    -   Membandingkan distribusi fitur numerik berdasarkan status
+        attrition.
+    -   Menggunakan uji chi-square untuk memeriksa hubungan fitur
+        kategorikal dengan `Attrition`.
+    -   Menginterpretasikan temuan sebagai asosiasi, bukan bukti
+        sebab-akibat.
+3.  **Data preparation dan preprocessing**
+    -   Mengeluarkan kolom identitas dan kolom konstan dari fitur model.
+    -   Membagi data menjadi data latih dan data uji secara stratified.
+    -   Menangani nilai kosong, melakukan scaling fitur numerik, dan
+        encoding fitur kategorikal menggunakan `Pipeline` serta
+        `ColumnTransformer`.
+    -   Menyiapkan dataset dashboard secara terpisah dengan nilai
+        numerik dalam skala aslinya.
+4.  **Modeling**
+    -   Membandingkan Logistic Regression dan Random Forest.
+    -   Melakukan pencarian parameter menggunakan `GridSearchCV` dan
+        `StratifiedKFold`.
+    -   Memilih model berdasarkan F1-score cross-validation.
+5.  **Evaluation**
+    -   Mengevaluasi model terpilih pada data uji yang tidak digunakan
+        saat tuning.
+    -   Mengukur precision, recall, F1-score, ROC-AUC, dan PR-AUC.
+    -   Menganalisis confusion matrix dan trade-off threshold.
+    -   Menggunakan permutation importance untuk mengukur kontribusi
+        prediktif fitur terhadap model.
+6.  **Business dashboard dan artefak**
+    -   Menyiapkan data untuk visualisasi.
+    -   Menyajikan metrik dan analisis attrition melalui Metabase.
+    -   Menyimpan model pipeline dan hasil evaluasi.
 
-1. **Identifying Attrition Factors:** Mengidentifikasi karakteristik dan faktor-faktor yang memiliki keterkaitan dengan tingginya tingkat attrition, baik dari aspek demografis, pekerjaan, kepuasan kerja, maupun pendapatan.
-2. **Evaluating Employee Satisfaction:** Menganalisis tingkat kepuasan karyawan berdasarkan indikator seperti `JobSatisfaction`, `WorkLifeBalance`, dan `EnvironmentSatisfaction`.
-3. **Understanding Employee Attrition Patterns:** Menemukan pola attrition berdasarkan karakteristik karyawan, seperti usia, jarak tempat tinggal, frekuensi lembur, pendapatan bulanan, dan masa kerja.
-4. **Developing an HR Monitoring Dashboard:** Menyediakan dashboard interaktif yang memungkinkan departemen HR memantau distribusi attrition dan mengevaluasi berbagai faktor yang berhubungan dengan pergantian karyawan.
+### Persiapan
 
-Melalui analisis ini, perusahaan diharapkan mampu:
+**Sumber data**
 
-- Menekan tingkat attrition melalui tindakan pencegahan yang tepat.
-- Mengembangkan kebijakan retensi karyawan berdasarkan hasil analisis data.
-- Meningkatkan kepuasan kerja dan menjaga produktivitas perusahaan.
+Dataset *Employee Data* dari Dicoding:
 
-### Project Scope
+-   URL:
+    https://raw.githubusercontent.com/dicodingacademy/dicoding_dataset/refs/heads/main/employee/employee_data.csv
+-   Total dataset: 1.470 baris.
+-   Data dengan label `Attrition`: 1.058 baris.
+-   Data tanpa label `Attrition`: 412 baris.
 
-Ruang lingkup pengerjaan proyek meliputi beberapa tahapan berikut:
+Perhitungan attrition rate dan pemodelan hanya menggunakan 1.058 baris
+berlabel. Data tanpa label tidak dihitung sebagai karyawan bertahan
+maupun keluar.
 
-1. **Data Exploration and Understanding**
+**Setup environment**
 
-   Melakukan eksplorasi terhadap dataset `employee_data.csv` untuk memahami struktur data, karakteristik karyawan, serta distribusi status attrition.
+Pastikan Python dan Docker Desktop sudah terpasang. Jalankan perintah
+berikut dari direktori proyek.
 
-2. **Data Preparation**
+1.  Membuat virtual environment:
 
-   Melakukan pemeriksaan dan persiapan data, termasuk penanganan nilai kosong, penyesuaian tipe data, serta pemilihan atribut yang relevan untuk analisis.
+``` bash
+python -m venv .venv
+```
 
-3. **Attrition Factor Analysis**
+2.  Mengaktifkan virtual environment.
 
-   Menganalisis hubungan antara berbagai karakteristik karyawan dengan attrition, meliputi:
-   - Monthly Income
-   - Overtime
-   - Job Satisfaction
-   - Work-Life Balance
-   - Age
-   - Years at Company
-   - Department
-   - Job Role
-   - Distance From Home
+Windows PowerShell:
 
-4. **Business Dashboard Development**
+``` powershell
+.venv\Scripts\Activate.ps1
+```
 
-   Membangun dashboard menggunakan Metabase untuk menyajikan informasi HR dalam bentuk KPI, grafik, dan visualisasi interaktif sehingga hasil analisis lebih mudah dipahami oleh manajemen.
+Windows Command Prompt:
 
-5. **Conclusion and Business Recommendations**
+``` cmd
+.venv\Scripts\activate.bat
+```
 
-   Merangkum hasil analisis dan menyusun rekomendasi yang dapat digunakan perusahaan sebagai dasar pengambilan keputusan terkait peningkatan retensi karyawan.
+macOS/Linux:
 
----
+``` bash
+source .venv/bin/activate
+```
 
-## Data Preparation
+3.  Membuat `requirements.txt` dengan dependensi berikut (atau gunakan
+    file yang disertakan pada proyek):
 
-### Dataset Source
+``` text
+numpy
+pandas
+matplotlib
+seaborn
+scipy
+scikit-learn
+joblib
+jupyter
+notebook
+```
 
-Dataset yang digunakan dalam proyek ini berasal dari Dicoding Academy.
+4.  Menginstal dependensi:
 
-- **Dataset:** Employee Data
-- **File:** `employee_data.csv`
-- **Source:** [Dicoding Employee Dataset](https://github.com/dicodingacademy/dicoding_dataset/tree/main/employee)
-- **Direct CSV:** [Download Employee Dataset](https://raw.githubusercontent.com/dicodingacademy/dicoding_dataset/refs/heads/main/employee/employee_data.csv)
+``` bash
+python -m pip install --upgrade pip
+pip install -r requirements.txt
+```
 
-Dataset berisi informasi karyawan, termasuk karakteristik demografis, pekerjaan, pendapatan, kepuasan kerja, dan status attrition.
+5.  Menjalankan Jupyter Notebook:
 
-### Data Processing
+``` bash
+jupyter notebook
+```
 
-Tahapan persiapan data meliputi:
+Buka notebook proyek melalui browser, lalu jalankan seluruh cell dari
+awal hingga akhir.
 
-1. Memeriksa struktur dan kelengkapan dataset.
-2. Mengidentifikasi nilai kosong dan data yang tidak sesuai.
-3. Memastikan tipe data setiap atribut sesuai dengan kebutuhan analisis.
-4. Memisahkan data berdasarkan status attrition yang diketahui.
-5. Menyiapkan atribut yang relevan untuk analisis HR.
-6. Membuat SQL Views di Supabase untuk mempermudah pengolahan dan penyajian data melalui Metabase.
+**Struktur file proyek**
 
-### Database and Data Modeling
+``` text
+submission/
+├── data/
+│   ├── employee_data.csv
+│   └── employee_dashboard_data.csv
+├── model/
+│   └── attrition_pipeline.joblib
+├── reports/
+│   ├── model_evaluation.csv
+│   ├── permutation_importance.csv
+│   └── test_predictions.csv
+├── notebook.ipynb
+├── prediction.py
+├── requirements.txt
+└── README.md
+```
 
-Proyek ini menggunakan Supabase sebagai penyimpanan data berbasis PostgreSQL.
+Dataset dapat diunduh dari URL sumber di atas. Notebook juga dapat
+mengambil data langsung dari URL tersebut jika file lokal tidak
+tersedia.
 
-Beberapa SQL Views yang disiapkan untuk mendukung analisis antara lain:
+**Menjalankan Metabase dengan Docker**
 
-- `vw_hr_employee_analysis`
-- `vw_hr_attrition_overview`
-- `vw_hr_attrition_department`
-- `vw_hr_attrition_overtime`
-- `vw_hr_job_satisfaction`
-- `vw_hr_worklife_balance`
-- `vw_hr_age_group`
-- `vw_hr_job_role`
-- `vw_hr_tenure`
+Dashboard dibuat menggunakan Metabase yang dijalankan secara lokal
+melalui Docker. Pastikan Docker Desktop aktif. Jika proyek memiliki
+konfigurasi Docker Compose, jalankan:
 
-View tersebut digunakan untuk menyediakan sumber data yang lebih terstruktur dan konsisten bagi kebutuhan visualisasi dashboard.
+``` bash
+docker compose up -d
+```
 
----
+Kemudian buka Metabase melalui alamat lokal yang dikonfigurasi, umumnya:
 
-## Tools and Technologies
+``` text
+http://localhost:3000
+```
 
-Teknologi yang digunakan dalam proyek ini meliputi:
+Hubungkan Metabase ke sumber data yang digunakan pada implementasi
+proyek, misalnya database Supabase atau dataset yang telah dimuat ke
+database. Sesuaikan host, port, nama database, username, dan konfigurasi
+koneksi dengan pengaturan aktual. Jangan menyimpan password atau
+kredensial database di README maupun repository publik. Gunakan
+environment variables atau pengaturan rahasia yang sesuai.
 
-| Technology | Purpose |
-|---|---|
-| Python | Data exploration and analysis |
-| Pandas | Data processing and manipulation |
-| Scikit-learn | Machine learning preparation and evaluation |
-| XGBoost | Predictive modeling |
-| Supabase | PostgreSQL database management |
-| SQL | Data transformation and analytical queries |
-| Metabase | Business intelligence and dashboard visualization |
-| Docker | Running Metabase locally |
-| Jupyter Notebook / Google Colab | Data analysis environment |
-
----
+> Catatan: detail koneksi database, konfigurasi Docker Compose, dan URL
+> dashboard perlu disesuaikan dengan deployment aktual. Dashboard
+> Metabase lokal tidak otomatis dapat diakses melalui internet.
 
 ## Business Dashboard
 
-### Dashboard Overview
+Business dashboard dibuat menggunakan **Metabase** untuk membantu tim HR
+memantau kondisi attrition melalui visualisasi yang mudah dipahami.
 
-Dashboard HR Attrition Analysis dikembangkan menggunakan Metabase untuk membantu departemen HR memahami kondisi tenaga kerja serta memonitor faktor-faktor yang berkaitan dengan tingginya tingkat attrition di Jaya Jaya Maju.
+Dashboard berfokus pada informasi berikut:
 
-Dashboard menyajikan informasi dalam bentuk KPI Cards, Bar Charts, Donut Charts, dan berbagai visualisasi lainnya agar informasi lebih mudah dipahami dan digunakan dalam proses pengambilan keputusan.
+-   **Employee overview:** ringkasan jumlah karyawan dan komposisi data
+    berdasarkan status `Attrition`.
+-   **Attrition rate:** persentase karyawan yang keluar dari keseluruhan
+    data yang memiliki label.
+-   **Attrition berdasarkan karakteristik karyawan:** perbandingan
+    attrition rate berdasarkan `OverTime`, `MaritalStatus`, `JobLevel`,
+    `BusinessTravel`, `Department`, `JobRole`, dan `StockOptionLevel`.
+-   **Distribusi karakteristik karyawan:** gambaran komposisi karyawan
+    berdasarkan atribut yang tersedia.
 
-### Dashboard Components
+Attrition rate dihitung dari 1.058 data berlabel. Sebanyak 412 baris
+tanpa label tidak dimasukkan ke pembilang maupun penyebut.
 
-Beberapa informasi utama yang disajikan dalam dashboard meliputi:
+**Akses dashboard**
 
-**1. HR Overview**
+-   URL dashboard:
+    `[Tambahkan URL dashboard jika sudah dapat diakses oleh pengguna lain]`
+-   Jika dashboard hanya berjalan secara lokal, akses melalui Metabase
+    lokal, misalnya `http://localhost:3000`.
 
-Menampilkan indikator utama kondisi karyawan, seperti:
-
-- Total Employees
-- Employees Left
-- Employees Stayed
-- Attrition Rate
-
-**2. Attrition Distribution**
-
-Menyajikan distribusi attrition berdasarkan karakteristik pekerjaan, antara lain:
-
-- Attrition by Department
-- Attrition by Overtime
-- Employee Attrition Distribution
-
-**3. Employee Risk Factors**
-
-Menganalisis faktor-faktor yang berkaitan dengan attrition, seperti:
-
-- Attrition by Job Satisfaction
-- Attrition by Work-Life Balance
-- Attrition Rate by Age Group
-- Attrition Rate by Job Role
-- Attrition Rate by Years at Company
-
-**4. Workforce Analysis**
-
-Memberikan gambaran tambahan mengenai karakteristik tenaga kerja berdasarkan:
-
-- Monthly Income
-- Business Travel
-- Years at Company
-
-**5. Employee Insights**
-
-Menyajikan ringkasan analisis untuk membantu HR mengidentifikasi departemen dan kelompok karyawan yang membutuhkan perhatian lebih lanjut.
-
-### Dashboard Access Tutorial
-
-Dashboard dapat diakses melalui aplikasi Metabase yang dijalankan menggunakan Docker.
-
-**Access Information:**
-
-- Application: Metabase
-- URL: `http://localhost:3000`
-- Username: `root@mail.com`
-- Password: `root123`
-
-**How to Access:**
-
-1. Pastikan Docker Desktop sudah berjalan.
-2. Pastikan container Metabase dalam status Running.
-3. Buka browser dan akses `http://localhost:3000`.
-4. Masukkan username dan password yang telah dikonfigurasi.
-5. Buka Collection **HR Attrition Analysis**.
-6. Pilih dashboard **HR Attrition Analysis Dashboard**.
-
-### Dashboard Backup
-
-Untuk keperluan submission, database instance Metabase diekspor menggunakan Docker.
-
-Perintah export:
-
-```bash
-docker cp metabase:/metabase.db/metabase.db.mv.db ./
-```
-
-File yang dihasilkan:
-
-`metabase.db.mv.db`
-
-File tersebut berisi konfigurasi aplikasi Metabase, termasuk dashboard, saved questions, dan collections.
-
----
+Sertakan tangkapan layar dashboard pada repository atau laporan proyek
+agar hasil visualisasi tetap dapat ditinjau ketika dashboard lokal tidak
+dapat diakses.
 
 ## Conclusion
 
-Berdasarkan proses analisis yang dilakukan, proyek ini bertujuan membantu Jaya Jaya Maju memahami permasalahan attrition melalui pendekatan berbasis data.
+Dari 1.058 data karyawan yang memiliki label `Attrition`, terdapat 179
+karyawan yang keluar dan 879 karyawan yang bertahan. Dengan demikian,
+attrition rate pada data berlabel adalah **16,92%**. Sebanyak 412 baris
+lainnya tidak memiliki label sehingga tidak digunakan untuk menghitung
+attrition rate maupun melatih model.
 
-Beberapa poin utama yang menjadi perhatian dalam analisis adalah:
+Beberapa kelompok dengan attrition rate relatif tinggi adalah:
 
-1. **Identifying Key Attrition Factors**
+-   `OverTime = Yes`: **31,92%**, sedangkan `OverTime = No`: **10,79%**.
+-   `MaritalStatus = Single`: **26,70%**.
+-   `JobLevel = 1`: **27,41%**.
+-   `BusinessTravel = Frequently`: **24,88%**.
+-   `Department = Sales`: **20,69%**.
+-   `JobRole = Sales Representative`: **43,10%**.
+-   `StockOptionLevel = 0`: **25,69%**.
 
-   Faktor seperti overtime, monthly income, dan masa kerja karyawan menjadi aspek penting untuk dievaluasi dalam memahami pola pergantian karyawan.
+Uji chi-square menunjukkan hubungan yang signifikan secara statistik
+antara `Attrition` dengan `OverTime`, `JobRole`, `JobLevel`,
+`StockOptionLevel`, `MaritalStatus`, dan `BusinessTravel` pada tingkat
+signifikansi 5%. Hubungan antara `Department` dan `Attrition` tidak
+signifikan pada tingkat tersebut. Hasil ini menunjukkan asosiasi pada
+dataset, bukan bukti bahwa karakteristik tersebut secara langsung
+menyebabkan karyawan keluar.
 
-2. **Employee Satisfaction Analysis**
+Pada tahap modeling, Logistic Regression dan Random Forest dibandingkan
+menggunakan cross-validation. Logistic Regression memperoleh F1
+cross-validation sebesar **0,5412**, lebih tinggi daripada Random Forest
+sebesar **0,4757**, sehingga Logistic Regression dipilih sebagai model
+terbaik.
 
-   Indikator kepuasan kerja dan keseimbangan kehidupan kerja dapat digunakan untuk mengidentifikasi kelompok karyawan yang memerlukan perhatian lebih dari departemen HR.
+Pada data uji sebanyak 212 baris, Logistic Regression dengan threshold
+0,50 menghasilkan:
 
-3. **Predictive Model Development**
+  Metrik                          Hasil
+  ---------------------------- --------
+  Accuracy                         0,74
+  Precision (kelas keluar)       0,3623
+  Recall (kelas keluar)          0,6944
+  F1-score (kelas keluar)        0,4762
+  ROC-AUC                        0,8231
+  PR-AUC (Average Precision)     0,5663
 
-   Model XGBoost digunakan dalam pengembangan pendekatan prediktif untuk memperkirakan kemungkinan attrition berdasarkan karakteristik karyawan. Berdasarkan hasil evaluasi model yang dilaporkan, diperoleh accuracy sebesar 84.94%.
+Threshold 0,70 menghasilkan F1 sebesar **0,506**, lebih tinggi
+dibandingkan F1 sebesar 0,476 pada threshold 0,50. Sementara itu,
+threshold 0,30 menghasilkan recall lebih tinggi, yaitu 0,833. Pemilihan
+threshold perlu mempertimbangkan prioritas HR: menangkap sebanyak
+mungkin karyawan yang berpotensi keluar atau mengurangi prediksi positif
+yang keliru.
 
-4. **Business Dashboard Implementation**
+Berdasarkan permutation importance, fitur dengan kontribusi prediktif
+tertinggi pada model adalah `OverTime`, `JobSatisfaction`,
+`EnvironmentSatisfaction`, `JobRole`, dan `YearsWithCurrManager`. Hasil
+ini menggambarkan kontribusi fitur terhadap performa model, bukan
+hubungan sebab-akibat.
 
-   Dashboard Metabase menyediakan tampilan analisis yang terstruktur sehingga departemen HR dapat memantau berbagai indikator attrition dan memperoleh informasi yang mendukung pengambilan keputusan.
+Secara keseluruhan, analisis dan model klasifikasi dapat membantu
+perusahaan memahami pola attrition dan menentukan prioritas program
+retensi. Prediksi model tidak boleh menjadi satu-satunya dasar
+pengambilan keputusan terhadap karyawan. Hasilnya perlu dikombinasikan
+dengan evaluasi kondisi kerja, komunikasi dengan karyawan, dan
+pertimbangan HR.
 
-Secara keseluruhan, hasil proyek ini diharapkan dapat menjadi landasan bagi perusahaan dalam menyusun kebijakan pengelolaan sumber daya manusia yang lebih efektif.
+### Rekomendasi Action Items (Optional)
 
----
-
-## Business Recommendations
-
-Berdasarkan ruang lingkup dan faktor-faktor yang dianalisis, berikut beberapa rekomendasi yang dapat dipertimbangkan oleh manajemen Jaya Jaya Maju:
-
-### 1. Optimize Overtime Management
-
-Perusahaan perlu mengevaluasi kebijakan lembur agar beban kerja karyawan tetap terkendali.
-
-Langkah yang dapat dilakukan:
-
-- Mengevaluasi distribusi beban kerja antarpegawai.
-- Mengoptimalkan pengaturan jadwal kerja.
-- Mempertimbangkan fleksibilitas waktu kerja.
-- Melakukan pemantauan terhadap karyawan dengan frekuensi lembur tinggi.
-
-### 2. Review Employee Compensation
-
-Perusahaan dapat melakukan evaluasi terhadap struktur kompensasi untuk memastikan kesesuaiannya dengan tanggung jawab pekerjaan dan kondisi pasar tenaga kerja.
-
-Langkah yang dapat dilakukan:
-
-- Meninjau struktur gaji berdasarkan posisi dan level pekerjaan.
-- Mengevaluasi kesesuaian kompensasi dengan pengalaman kerja.
-- Mempertimbangkan program insentif dan penghargaan karyawan.
-
-### 3. Strengthen New Employee Retention
-
-Karyawan dengan masa kerja relatif singkat perlu mendapatkan dukungan yang memadai agar proses adaptasi dan pengembangan karier berjalan dengan baik.
-
-Langkah yang dapat dilakukan:
-
-- Mengembangkan program onboarding yang terstruktur.
-- Menyediakan program mentoring.
-- Melakukan evaluasi kepuasan kerja secara berkala.
-- Memberikan kesempatan pengembangan keterampilan dan karier.
-
-### 4. Improve Employee Satisfaction and Work-Life Balance
-
-Perusahaan perlu menciptakan lingkungan kerja yang mendukung kesejahteraan karyawan.
-
-Langkah yang dapat dilakukan:
-
-- Melakukan survei kepuasan karyawan secara berkala.
-- Mengevaluasi lingkungan kerja.
-- Meningkatkan komunikasi antara karyawan dan manajemen.
-- Mengembangkan program keseimbangan kehidupan kerja.
-
-### 5. Utilize Data-Driven HR Monitoring
-
-Perusahaan dapat memanfaatkan dashboard HR sebagai sarana pemantauan kondisi karyawan secara berkala.
-
-Langkah yang dapat dilakukan:
-
-- Memantau perubahan attrition rate.
-- Mengidentifikasi departemen dengan tingkat attrition relatif tinggi.
-- Mengevaluasi faktor-faktor yang berkaitan dengan keputusan karyawan untuk keluar.
-- Menggunakan hasil model prediktif sebagai informasi pendukung dalam menentukan prioritas intervensi HR.
-
-Dengan penerapan rekomendasi tersebut, Jaya Jaya Maju diharapkan dapat meningkatkan efektivitas pengelolaan karyawan, memperkuat strategi retensi, dan mengurangi tingkat attrition secara berkelanjutan.
+-   **Evaluasi kebijakan lembur:** tinjau frekuensi, durasi, distribusi
+    beban kerja, dan kompensasi lembur, terutama pada kelompok
+    `OverTime = Yes`.
+-   **Perkuat program retensi:** lakukan survei kepuasan kerja dan
+    lingkungan kerja secara berkala, lalu tindak lanjuti temuan yang
+    relevan.
+-   **Evaluasi kelompok pekerjaan dengan attrition relatif tinggi:**
+    telaah kondisi kerja, dukungan atasan, beban kerja, jalur karier,
+    dan kebutuhan pengembangan, terutama pada kelompok seperti Sales
+    Representative.
+-   **Berikan dukungan bagi karyawan level awal:** evaluasi proses
+    onboarding, pendampingan, pelatihan, dan kejelasan jenjang karier
+    untuk karyawan `JobLevel = 1`.
+-   **Gunakan dashboard untuk pemantauan berkala:** pantau attrition
+    rate dan karakteristik kelompok agar perubahan pola dapat diketahui
+    lebih awal.
+-   **Gunakan model sebagai alat bantu, bukan keputusan otomatis:**
+    tinjau prediksi risiko melalui percakapan retensi yang etis dan
+    menjaga kerahasiaan data.
+-   **Evaluasi model secara berkala:** pantau precision, recall, F1,
+    ROC-AUC, dan PR-AUC menggunakan data terbaru. Sesuaikan threshold
+    dengan kapasitas tindak lanjut HR dan validasi performa sebelum
+    model digunakan secara operasional.
