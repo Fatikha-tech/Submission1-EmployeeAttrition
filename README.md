@@ -136,8 +136,13 @@ notebook
 python -m pip install --upgrade pip
 pip install -r requirements.txt
 ```
+Menjalankan prediksi:
 
-5.  Menjalankan Metabase dengan Docker:
+```
+python prediction.py data/employee_data_cleaned.csv
+```
+
+***Menjalankan Metabase dengan Docker***
 
 Dashboard dibuat menggunakan Metabase yang dijalankan secara lokal
 melalui Docker. Pastikan Docker Desktop aktif. Jika proyek memiliki
@@ -152,9 +157,6 @@ Akses http://localhost:3000 dengan kredensial berikut:
 - Email: root@mail.com
 - Password: root123
 
-```
-python prediction.py data/employee_data_cleaned.csv
-```
 
 Hubungkan Metabase ke sumber data yang digunakan pada implementasi
 proyek, misalnya database Supabase atau dataset yang telah dimuat ke
