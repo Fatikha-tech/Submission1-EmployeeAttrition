@@ -191,11 +191,6 @@ Dashboard berfokus pada informasi berikut:
 Attrition rate dihitung dari 1.058 data berlabel. Sebanyak 412 baris
 tanpa label tidak dimasukkan ke pembilang maupun penyebut.
 
-**Akses dashboard**
-
--   Dashboard hanya berjalan secara lokal, akses melalui Metabase
-    lokal, yaitu `http://localhost:3000`.
-
 ## Conclusion
 
 Berdasarkan analisis terhadap data karyawan yang memiliki label Attrition, diperoleh gambaran mengenai tingkat attrition dan karakteristik kelompok karyawan yang perlu mendapatkan perhatian dari departemen HR.
@@ -211,22 +206,20 @@ Ringkasan hasil analisis EDA:
 Hasil evaluasi model:
 
 Pada tahap modeling, Logistic Regression dan Random Forest dibandingkan
-menggunakan cross-validation. Logistic Regression memperoleh F1
-cross-validation sebesar **0,5198**, lebih tinggi daripada Random Forest
-sebesar **0,3972**, sehingga Logistic Regression dipilih sebagai model
+menggunakan cross-validation. Logistic Regression memperoleh F1-score sebesar **0,524768**, lebih tinggi daripada Random Forest sebesar **0,417071**, sehingga Logistic Regression dipilih sebagai model
 terbaik.
 
 Pada data uji sebanyak 212 baris, Logistic Regression dengan threshold
 0,50 menghasilkan:
 
-  Metrik                          Hasil
+  Metrik                           Hasil
   --------------------------------------
- 1. Accuracy                        74,53%
- 2. Precision (kelas keluar)         37,5%
- 3. Recall (kelas keluar)              75%
- 4. F1-score (kelas keluar)             5%
- 5. ROC-AUC                         82,61%
- 5. PR-AUC (Average Precision)      58,15%
+ 1. Accuracy                      73,11%
+ 2. Precision (kelas keluar)         36%
+ 3. Recall (kelas keluar)            75%
+ 4. F1-score (kelas keluar)       48,65%
+ 5. ROC-AUC                       81,94%
+ 5. PR-AUC (Average Precision)    56,81%
 
 Berdasarkan permutation importance, fitur dengan kontribusi prediktif
 tertinggi pada model adalah `OverTime`, `JobRole`,
