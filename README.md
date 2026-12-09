@@ -220,13 +220,13 @@ Pada data uji sebanyak 212 baris, Logistic Regression dengan threshold
 0,50 menghasilkan:
 
   Metrik                          Hasil
-  ---------------------------- --------
-  Accuracy                        74,53%
-  Precision (kelas keluar)         37,5%
-  Recall (kelas keluar)              75%
-  F1-score (kelas keluar)             5%
-  ROC-AUC                         82,61%
-  PR-AUC (Average Precision)      58,15%
+  --------------------------------------
+ 1. Accuracy                        74,53%
+ 2. Precision (kelas keluar)         37,5%
+ 3. Recall (kelas keluar)              75%
+ 4. F1-score (kelas keluar)             5%
+ 5. ROC-AUC                         82,61%
+ 5. PR-AUC (Average Precision)      58,15%
 
 Berdasarkan permutation importance, fitur dengan kontribusi prediktif
 tertinggi pada model adalah `OverTime`, `JobRole`,
