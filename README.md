@@ -45,14 +45,13 @@ yang bertahan.
         `JobRole`, dan `StockOptionLevel`.
     -   Membandingkan distribusi fitur numerik berdasarkan status
         attrition.
-    -   Menggunakan pengujian statistik (uji chi-square) untuk mengevaluasi hubungan antara fitur kategorikal dan `Attrition`.
 4.  **Data preparation dan preprocessing**
     -   Menghapus kolom identitas dan kolom konstan dari fitur model yang tidak relevan.
     -   Membagi data menjadi training set dan testing set secara stratified.
     -   Menangani nilai kosong, melakukan scaling fitur numerik, dan
         encoding fitur kategorikal menggunakan `Pipeline` serta
         `ColumnTransformer`.
-    -   Menangani ketidakseimbangan kelas menggunakan SMOTE pada data training saja.
+    -   Menangani ketidakseimbangan kelas.
     -   Menyiapkan dataset dashboard secara terpisah dengan nilai
         numerik dalam skala aslinya.
 5.  **Modeling**
@@ -127,7 +126,7 @@ pip install -r requirements.txt
 Setelah model berhasil dibuat dan artefak model tersedia, jalankan:
 
 ```
-python prediction.py data/employee_data_cleaned.csv
+python prediction.py data/employee_dashboard_data.csv
 ```
 
 ***Menjalankan Metabase dengan Docker***
@@ -158,12 +157,14 @@ submission/
 ├── data/
 │   └── employee_dashboard_data.csv
 ├── model/
-│   └── attrition_pipeline.joblib
+│   └── attrition_model_artifact.joblib
 ├── reports/
+│   ├── model_comparison.csv
 │   ├── model_evaluation.csv
 │   ├── permutation_importance.csv
+│   ├── threshold_analysis.csv
 │   └── test_predictions.csv
-├── notebook.ipynb
+├── notebook_hr.ipynb
 ├── prediction.py
 ├── requirements.txt
 └── README.md
@@ -207,30 +208,12 @@ Ringkasan hasil analisis EDA:
 -   **Jumlah karyawan yang bertahan**: 879 karyawan.
 -   **Attrition rate**: 16,92%.
 
-Beberapa kelompok dengan attrition rate relatif tinggi adalah:
-
--   `OverTime = Yes`: **31,92%**, sedangkan `OverTime = No`: **10,79%**.
--   `MaritalStatus = Single`: **26,70%**.
--   `JobLevel = 1`: **27,41%**.
--   `BusinessTravel = Frequently`: **24,88%**.
--   `Department = Sales`: **20,69%**.
--   `JobRole = Sales Representative`: **43,10%**.
--   `StockOptionLevel = 0`: **25,69%**.
-
-Uji chi-square menunjukkan hubungan yang signifikan secara statistik
-antara `Attrition` dengan `OverTime`, `JobRole`, `JobLevel`,
-`StockOptionLevel`, `MaritalStatus`, dan `BusinessTravel` pada tingkat
-signifikansi 5%. Hubungan antara `Department` dan `Attrition` tidak
-signifikan pada tingkat tersebut. Hasil ini menunjukkan asosiasi pada
-dataset, bukan bukti bahwa karakteristik tersebut secara langsung
-menyebabkan karyawan keluar.
-
 Hasil evaluasi model:
 
 Pada tahap modeling, Logistic Regression dan Random Forest dibandingkan
 menggunakan cross-validation. Logistic Regression memperoleh F1
-cross-validation sebesar **0,5412**, lebih tinggi daripada Random Forest
-sebesar **0,4757**, sehingga Logistic Regression dipilih sebagai model
+cross-validation sebesar **0,5198**, lebih tinggi daripada Random Forest
+sebesar **0,3972**, sehingga Logistic Regression dipilih sebagai model
 terbaik.
 
 Pada data uji sebanyak 212 baris, Logistic Regression dengan threshold
@@ -238,23 +221,16 @@ Pada data uji sebanyak 212 baris, Logistic Regression dengan threshold
 
   Metrik                          Hasil
   ---------------------------- --------
-  Accuracy                         0,74
-  Precision (kelas keluar)       0,3623
-  Recall (kelas keluar)          0,6944
-  F1-score (kelas keluar)        0,4762
-  ROC-AUC                        0,8231
-  PR-AUC (Average Precision)     0,5663
-
-Threshold 0,70 menghasilkan F1 sebesar **0,506**, lebih tinggi
-dibandingkan F1 sebesar 0,476 pada threshold 0,50. Sementara itu,
-threshold 0,30 menghasilkan recall lebih tinggi, yaitu 0,833. Pemilihan
-threshold perlu mempertimbangkan prioritas HR: menangkap sebanyak
-mungkin karyawan yang berpotensi keluar atau mengurangi prediksi positif
-yang keliru.
+  Accuracy                        74,53%
+  Precision (kelas keluar)         37,5%
+  Recall (kelas keluar)              75%
+  F1-score (kelas keluar)             5%
+  ROC-AUC                         82,61%
+  PR-AUC (Average Precision)      58,15%
 
 Berdasarkan permutation importance, fitur dengan kontribusi prediktif
-tertinggi pada model adalah `OverTime`, `JobSatisfaction`,
-`EnvironmentSatisfaction`, `JobRole`, dan `YearsWithCurrManager`. Hasil
+tertinggi pada model adalah `OverTime`, `JobRole`,
+`EnvironmentSatisfaction`, dan `JobSatisfaction`. Hasil
 ini menggambarkan kontribusi fitur terhadap performa model, bukan
 hubungan sebab-akibat.
 
