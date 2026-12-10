@@ -193,17 +193,40 @@ tanpa label tidak dimasukkan ke pembilang maupun penyebut.
 
 ## Conclusion
 
-Berdasarkan analisis terhadap data karyawan yang memiliki label Attrition, diperoleh gambaran mengenai tingkat attrition dan karakteristik kelompok karyawan yang perlu mendapatkan perhatian dari departemen HR.
+Berdasarkan analisis terhadap data karyawan, proyek ini berhasil mencapai tujuan utama yaitu:
 
-Ringkasan hasil analisis EDA:
+1. Mengidentifikasi gambaran umum data, dimana dari hasil analisis EDA ditemukan:
 
--   **Jumlah data berlabel**: 1.058 karyawan.
--   **Jumlah data tanpa label**: 412 karyawan.
--   **Jumlah karyawan yang keluar**: 179 karyawan.
--   **Jumlah karyawan yang bertahan**: 879 karyawan.
--   **Attrition rate**: 16,92%.
+    - **Jumlah data berlabel**: 1.058 karyawan.
+    - **Jumlah data tanpa label**: 412 karyawan.
+    - **Jumlah karyawan yang keluar**: 179 karyawan.
+    - **Jumlah karyawan yang bertahan**: 879 karyawan.
+    - **Attrition rate**: 16,92%.
+    Dengan demikian, tingkat attrition pada data berlabel adalah 16,92%. Angka ini menjadi gambaran awal mengenai proporsi karyawan yang meninggalkan perusahaan berdasarkan data yang tersedia.
 
-Hasil evaluasi model:
+2. Mengidentifikasi kelompok karyawan dengan attrition rate relatif tinggi, yaitu meliputi
+
+    - Karyawan yang melakukan **lembur (OverTime = Yes)** dengan nilai attrition sebesar 31,92%
+    - Karyawan dengan status **Single** dengan nilai attrition sebesar 26,70%
+    - Karyawan pada **JobLevel 1** dengan nilai attrition sebesar 27,41%
+    - Karyawan yang sering melakukan **perjalanan bisnis (Travel_Frequently)** dengan nilai attrition sebesar 24,88%%
+    - Karyawan pada departemen **Sales** dengan nilai attrition sebesar 20,69%
+    - Karyawan dengan posisi **Sales Representative** dengan nilai attrition sebesar 43,10%
+   Kelompok-kelompok tersebut dapat menjadi prioritas dalam evaluasi kebijakan dan program retensi perusahaan.
+
+3. Mengidentifikasi faktor utama penyebab attrition
+
+    Berdasarkan hasil analisis kelompok dan permutation importance, HR perlu memberikan perhatian terhadap aktivitas lembur, kepuasan kerja, kepuasan terhadap lingkungan kerja, posisi pekerjaan, serta hubungan karyawan dengan manajer saat ini. Beberapa fitur dengan nilai permutation importance tertinggi adalah:
+   - **OverTime** dengan nilai importance sebesar 0,0670.
+   - **JobRole** dengan nilai importance sebesar 0,0463.
+   - **EnvironmentSatisfaction** dengan nilai importance sebesar 0,0370.
+   - **JobSatisfaction** dengan nilai importance sebesar 0,0370.
+   - **MaritalStatus** dengan nilai importance sebesar 0,0349.
+   - **TotalWorkingYears** dengan nilai importance sebesar 0,0346.
+   - **YearsWithCurrManager** dengan nilai importance sebesar 0,0296.
+Hasil tersebut menunjukkan bahwa OverTime merupakan fitur dengan kontribusi tertinggi terhadap performa prediksi model. Selain itu, aspek kepuasan kerja, kepuasan terhadap lingkungan kerja, posisi pekerjaan, serta hubungan dengan manajer.
+
+4. Membangun model prediktif yang akurat
 
 Pada tahap modeling, Logistic Regression dan Random Forest dibandingkan
 menggunakan cross-validation. Logistic Regression memperoleh F1-score sebesar **0,524768**, lebih tinggi daripada Random Forest sebesar **0,417071**, sehingga Logistic Regression dipilih sebagai model
@@ -221,18 +244,7 @@ Pada data uji sebanyak 212 baris, Logistic Regression dengan threshold
  5. ROC-AUC                       81,94%
  5. PR-AUC (Average Precision)    56,81%
 
-Berdasarkan permutation importance, fitur dengan kontribusi prediktif
-tertinggi pada model adalah `OverTime`, `JobRole`,
-`EnvironmentSatisfaction`, dan `JobSatisfaction`. Hasil
-ini menggambarkan kontribusi fitur terhadap performa model, bukan
-hubungan sebab-akibat.
-
-Secara keseluruhan, analisis dan model klasifikasi dapat membantu
-perusahaan memahami pola attrition dan menentukan prioritas program
-retensi. Prediksi model tidak boleh menjadi satu-satunya dasar
-pengambilan keputusan terhadap karyawan. Hasilnya perlu dikombinasikan
-dengan evaluasi kondisi kerja, komunikasi dengan karyawan, dan
-pertimbangan HR.
+Secara keseluruhan, analisis dan model klasifikasi dapat membantu perusahaan memahami pola attrition dan menentukan prioritas program retensi. Hasilnya perlu dikombinasikan dengan evaluasi kondisi kerja, komunikasi dengan karyawan, dan pertimbangan HR.
 
 ### Rekomendasi Action Items (Optional)
 
