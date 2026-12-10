@@ -143,7 +143,7 @@ docker run -p 3000:3000 --name metabase metabase/metabase:v0.46.4
 Akses Metabase melalui:
 http://localhost:3000 
 Akses dengan kredensial berikut:
-- Email: root@mail.com
+- Email: root@gmail.com
 - Password: root123
 
 Untuk instalasi lokal baru, akun administrator dapat dibuat melalui proses konfigurasi awal Metabase. Gunakan kredensial yang telah dibuat pada saat konfigurasi.
